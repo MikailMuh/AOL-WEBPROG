@@ -52,6 +52,7 @@
 
     <div class="row">
         @yield('konten')
+        @yield('content')
     </div>
 </div>
 
