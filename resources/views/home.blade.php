@@ -1,22 +1,27 @@
 @extends('layouts.app')
 
 @section('konten')
-<div class="col-12 text-center mb-4">
-    <h1>{{ __('messages.welcome') }}</h1>
-    <a href="/concert" class="btn btn-primary">{{ __('messages.all_concert') }}</a>
+<div class="col-12 mb-5">
+    <div class="hero p-4 p-md-5">
+        <p class="hero-eyebrow mb-2">{{ __('messages.welcome') }}</p>
+        <h1 class="display-5 fw-bold mb-3">{{ __('messages.hero_title') }}</h1>
+        <p class="lead text-muted mb-4">{{ __('messages.hero_subtitle') }}</p>
+        <a href="/concert" class="btn btn-primary btn-lg">{{ __('messages.all_concert') }}</a>
+    </div>
 </div>
 
+<div class="col-12 d-flex justify-content-between align-items-end mb-3">
+    <h2 class="h4 mb-0">{{ __('messages.upcoming') }}</h2>
+    <a href="/concert" class="small fw-bold">{{ __('messages.all_concert') }}</a>
+</div>
+
+@if ($concerts->isEmpty())
+    <p class="col-12 text-center text-muted py-5">{{ __('messages.no_concert') }}</p>
+@endif
+
 @foreach ($concerts as $c)
-<div class="col-12 col-md-6 col-lg-4 mb-4">
-    <div class="card h-100">
-        <img src="{{ asset('storage/'.$c->poster) }}" class="card-img-top" alt="{{ $c->title }}">
-        <div class="card-body">
-            <span class="badge bg-primary">{{ $c->category->name }}</span>
-            <h5 class="card-title mt-2">{{ $c->title }}</h5>
-            <p class="card-text">{{ $c->date->translatedFormat('d F Y, H:i') }}<br>{{ $c->venue->name }}, {{ $c->venue->city }}</p>
-            <a href="/concert/{{ $c->id }}" class="btn btn-primary">{{ __('messages.tb_detail') }}</a>
-        </div>
-    </div>
+<div class="col-6 col-md-4 mb-4">
+    @include('partials.concert_card', ['c' => $c])
 </div>
 @endforeach
 @endsection

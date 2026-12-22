@@ -1,0 +1,567 @@
+/* Tema Tiket Konser, dipanggil di layouts/app dan layouts/dashboard setelah Bootstrap 5.0.2 */
+
+/* ===== Variabel warna (Bootstrap 5.0.2 belum punya --bs-* buat komponen, jadi bikin sendiri) ===== */
+:root {
+    --bg: #0e0e13;
+    --surface: #17171f;
+    --surface-2: #1f1f2a;
+    --line: #2a2a36;
+    --text: #f2f0ea;
+    --muted: #9a98a6;
+    --accent: #ff2e63;        /* teks dan garis di latar gelap, kontras 5.3 */
+    --accent-strong: #e0144c; /* latar tombol dengan teks putih, kontras 4.8 */
+    --accent-hover: #c8103f;
+    --accent-soft: rgba(255, 46, 99, .14);
+    --light-bg: #f4f4f7;
+}
+
+/* ===== Aksen, berlaku di semua halaman ===== */
+.btn {
+    border-radius: 50rem;
+    font-weight: 600;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+.btn-sm {
+    padding-left: .75rem;
+    padding-right: .75rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
+}
+
+.btn-primary:focus,
+.btn-primary:active:focus,
+.btn-check:focus + .btn-primary {
+    box-shadow: 0 0 0 .25rem rgba(224, 20, 76, .4);
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+    background-color: var(--accent-strong);
+    border-color: var(--accent-strong);
+}
+
+.bg-primary {
+    background-color: var(--accent-strong) !important;
+}
+
+.text-primary {
+    color: var(--accent-strong) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .25rem var(--accent-soft);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-strong);
+    border-color: var(--accent-strong);
+}
+
+/* form yang dibungkus class form-control (pola materi) dijadiin panel, label dikasih jarak */
+form.form-control {
+    padding: 1.5rem;
+    border-radius: .75rem;
+}
+
+form.form-control .form-label {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+form.form-control .form-label:first-of-type {
+    margin-top: 0;
+}
+
+.alert {
+    border-radius: .75rem;
+}
+
+/* ===== Halaman publik dan pembeli: tema gelap ===== */
+.app-public {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.app-public h1, .app-public h2, .app-public h3,
+.app-public h4, .app-public h5 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.app-public a {
+    color: var(--accent);
+}
+
+/* tombol berbentuk <a> jangan ikut warna link */
+.app-public a.btn-primary {
+    color: #fff;
+}
+
+.app-public a.btn-warning {
+    color: #000;
+}
+
+.app-public a.btn-outline-light {
+    color: #f8f9fa;
+}
+
+.app-public a.btn-outline-light:hover,
+.app-public a.btn-outline-light.active {
+    color: var(--bg);
+}
+
+.app-public .text-muted,
+.app-public .form-text {
+    color: var(--muted) !important;
+}
+
+.app-public .btn-secondary {
+    background-color: transparent;
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.app-public .btn-secondary:hover {
+    background-color: var(--surface-2);
+    border-color: var(--muted);
+    color: var(--text);
+}
+
+.app-public .card {
+    background-color: var(--surface);
+    border-color: var(--line);
+    color: var(--text);
+    border-radius: .75rem;
+}
+
+.app-public .card-header {
+    background-color: var(--surface-2);
+    border-bottom-color: var(--line);
+}
+
+.app-public .form-control,
+.app-public .form-select,
+.app-public .form-control:focus,
+.app-public .form-select:focus {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.app-public .form-control,
+.app-public .form-select {
+    border-color: var(--line);
+}
+
+.app-public .form-control::placeholder {
+    color: #6e6c7a;
+}
+
+/* panah dropdown bawaan Bootstrap warnanya gelap, diganti terang biar keliatan */
+.app-public .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239a98a6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.app-public .form-control::file-selector-button {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+.app-public form.form-control {
+    background-color: var(--surface);
+}
+
+.app-public .invalid-feedback {
+    color: #ff8a95;
+}
+
+.app-public .table {
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.app-public .table-hover > tbody > tr:hover > * {
+    color: var(--text);
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, .04);
+}
+
+/* alert versi gelap */
+.app-public .alert-success {
+    background-color: rgba(25, 135, 84, .15);
+    border-color: rgba(25, 135, 84, .4);
+    color: #7ee2b0;
+}
+
+.app-public .alert-danger {
+    background-color: rgba(220, 53, 69, .15);
+    border-color: rgba(220, 53, 69, .4);
+    color: #ff9aa4;
+}
+
+/* tombol X jadi putih, efeknya sama kayak btn-close-white */
+.app-public .alert .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ===== Navbar dan footer ===== */
+.navbar-stage {
+    background-color: rgba(14, 14, 19, .95);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+/* logo SVG di depan nama aplikasi */
+.brand-logo {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1rem;
+    margin-right: .5rem;
+}
+
+/* garis aksen di bawah menu yang lagi dibuka */
+.navbar-stage .nav-link.active {
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.footer-stage {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+/* ===== Dashboard: sidebar gelap, konten terang biar tabel gampang dibaca ===== */
+.app-dashboard {
+    background-color: var(--light-bg);
+}
+
+.sidebar {
+    background-color: var(--bg);
+}
+
+@media (min-width: 768px) {
+    /* sidebar setinggi layar dikurangi tinggi navbar */
+    .sidebar {
+        min-height: calc(100vh - 56px);
+    }
+}
+
+.sidebar .list-group-item {
+    background-color: transparent;
+    border: 0;
+    border-radius: .5rem;
+    color: var(--muted);
+    margin-bottom: .15rem;
+}
+
+.sidebar .list-group-item:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+.sidebar .list-group-item.active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.app-dashboard form.form-control {
+    background-color: #fff;
+}
+
+/* ===== Hero beranda ===== */
+.hero {
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    /* dua sorot lampu panggung warna aksen di atas latar gelap */
+    background:
+        radial-gradient(circle at 12% 15%, rgba(255, 46, 99, .35), transparent 45%),
+        radial-gradient(circle at 95% 110%, rgba(255, 46, 99, .18), transparent 40%),
+        var(--surface);
+}
+
+.hero-eyebrow {
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.hero .lead {
+    max-width: 36rem;
+}
+
+/* ===== Kartu konser ===== */
+.concert-card {
+    overflow: hidden;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.concert-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+/* poster tegak 3:4, object-fit belum ada di Bootstrap 5.0.2 */
+.poster-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: var(--surface-2);
+}
+
+.poster-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* gradasi gelap di bawah poster biar nyatu sama isi kartu */
+.poster-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--surface), transparent);
+}
+
+.poster-badge {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    z-index: 1;
+}
+
+.concert-date {
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+/* judul panjang dipotong jadi maksimal 2 baris */
+.concert-card .card-title {
+    font-size: 1rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .concert-card,
+    .concert-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ===== Filter daftar konser ===== */
+.filter-bar {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+
+/* ===== Detail konser ===== */
+.concert-hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background-color: var(--surface);
+}
+
+/* poster diburamkan dan digelapkan jadi latar banner */
+.concert-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(30px) brightness(.35);
+    transform: scale(1.2);
+}
+
+.poster-detail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.meta-label {
+    display: block;
+    color: var(--muted);
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.meta-value {
+    font-weight: 600;
+}
+
+/* tabel tiket: tiap baris jadi kartu tiket dengan sobekan putus-putus sebelum tombol */
+.ticket-table {
+    border-collapse: separate;
+    border-spacing: 0 .75rem;
+    margin-top: -.75rem;
+}
+
+.ticket-table > :not(:first-child) {
+    border-top: 0;
+}
+
+.ticket-table thead th {
+    border: 0;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ticket-table thead th:last-child {
+    text-align: right;
+}
+
+.ticket-table tbody td {
+    padding: 1rem;
+    background-color: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.ticket-table tbody td:first-child {
+    border-left: 3px solid var(--accent);
+    border-radius: .75rem 0 0 .75rem;
+}
+
+.ticket-table tbody td:last-child {
+    border-left: 2px dashed var(--line);
+    border-right: 1px solid var(--line);
+    border-radius: 0 .75rem .75rem 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.ticket-name {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ===== Denah area tiket (ilustrasi) ===== */
+.seatmap {
+    padding: 1rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+
+/* setengah lingkaran 2:1, area paling luar ngisi penuh */
+.seatmap-zones {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* tiap area = setengah lingkaran yang ukurannya --ring / --rings dari area terluar.
+   Area kecil digambar belakangan jadi numpuk di atas, sisanya keliatan kayak cincin */
+.zone {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(100% * var(--ring) / var(--rings));
+    height: calc(100% * var(--ring) / var(--rings));
+    transform: translateX(-50%);
+    border: 3px solid var(--surface);
+    border-top: 0;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* label ditaruh di tengah pita area itu sendiri */
+.zone-label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(50% / var(--ring));
+    transform: translate(-50%, 50%);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* gradasi warna dari aksen ke ungu gelap, semua kontras >= 4.8 sama teks putih */
+.zone-c0 { background-color: #e0144c; }
+.zone-c1 { background-color: #b8195a; }
+.zone-c2 { background-color: #8f1f5c; }
+.zone-c3 { background-color: #6b2457; }
+.zone-c4 { background-color: #4a2449; }
+.zone-soldout { background-color: #3a3a46; }
+
+.zone-soldout .zone-label {
+    text-decoration: line-through;
+}
+
+.stage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 30%;
+    padding: .35rem 0;
+    transform: translateX(-50%);
+    background-color: var(--bg);
+    border: 1px solid var(--accent);
+    border-top: 0;
+    border-radius: 0 0 .5rem .5rem;
+    color: var(--text);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* kotak warna di tabel, sama kayak warna area di denah */
+.zone-swatch {
+    display: inline-block;
+    width: .85rem;
+    height: .85rem;
+    margin-right: .5rem;
+    border-radius: .2rem;
+    vertical-align: -.1rem;
+}
+
+.ticket-price {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}

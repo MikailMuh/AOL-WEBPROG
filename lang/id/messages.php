@@ -43,4 +43,12 @@ return [
     'no_concert' => 'Konser tidak ditemukan.',
     'profile' => 'Profil', 'new_password' => 'Kata Sandi Baru', 'current_password' => 'Kata Sandi Sekarang',
     'current_password_hint' => 'Wajib diisi kalau ganti kata sandi.', 'profile_updated' => 'Profil berhasil diubah.',
+    'tb_close' => 'Tutup',
+    'hero_title' => 'Rasakan musiknya langsung dari depan panggung.',
+    'hero_subtitle' => 'Cari konser favoritmu, pilih tiket, dan bayar dalam beberapa langkah.',
+    'upcoming' => 'Segera Tampil', 'by' => 'oleh', 'about_concert' => 'Tentang Konser',
+    'no_ticket' => 'Tiket belum tersedia.',
+    'brand' => 'ConcertX',
+    'stage' => 'Panggung', 'seat_map' => 'Denah area tiket',
+    'seat_map_note' => 'Denah hanya ilustrasi. Area paling dekat panggung adalah tiket termahal.',
 ];

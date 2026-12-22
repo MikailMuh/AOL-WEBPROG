@@ -43,4 +43,12 @@ return [
     'no_concert' => 'No concerts found.',
     'profile' => 'Profile', 'new_password' => 'New Password', 'current_password' => 'Current Password',
     'current_password_hint' => 'Required when changing your password.', 'profile_updated' => 'Profile updated.',
+    'tb_close' => 'Close',
+    'hero_title' => 'Feel the music right from the front row.',
+    'hero_subtitle' => 'Find your favorite concert, pick a ticket, and pay in a few steps.',
+    'upcoming' => 'Coming Up', 'by' => 'by', 'about_concert' => 'About the Concert',
+    'no_ticket' => 'No tickets available yet.',
+    'brand' => 'ConcertX',
+    'stage' => 'Stage', 'seat_map' => 'Ticket area map',
+    'seat_map_note' => 'Map is for illustration only. The area closest to the stage is the most expensive ticket.',
 ];
