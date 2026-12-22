@@ -9,8 +9,12 @@ use App\Http\Controllers\VenueController;
 use App\Http\Controllers\ConcertController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/', [HomeController::class,'index']);
+Route::get('/concert', [HomeController::class,'concerts']);
+Route::get('/concert/{id}', [HomeController::class,'show']);
 
 Route::get('/language/{locale}', function($locale){
     if(!in_array($locale, ['id', 'en'])){
@@ -25,6 +29,16 @@ Route::get('/language/{locale}', function($locale){
 Auth::routes(['reset' => false]);
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::get('/order', [OrderController::class,'index']);
+    Route::get('/order/checkout/{ticket_id}', [OrderController::class,'checkout']);
+    Route::post('/order/process', [OrderController::class,'process']);
+    Route::get('/order/payment/{id}', [OrderController::class,'payment']);
+    Route::put('/order/pay', [OrderController::class,'pay']);
+    Route::put('/order/cancel/{id}', [OrderController::class,'cancel']);
+    Route::get('/order/show/{id}', [OrderController::class,'show']);
+});
 
 Route::middleware(['auth', 'role:organizer'])->group(function () {
     Route::get('/organizer', [DashboardController::class,'organizer']);
