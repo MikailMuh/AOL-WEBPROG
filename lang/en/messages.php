@@ -33,4 +33,8 @@ return [
     'quota_not_enough' => 'Not enough tickets left, or the concert has passed.',
     'order_created' => 'Order placed. Please pay.', 'order_paid' => 'Payment successful.',
     'order_cancelled' => 'Order cancelled.',
+
+    // add
+    'password_hint' => 'Leave blank to keep the current password.',
+    'poster_hint' => 'Leave blank to keep the current poster.',
 ];

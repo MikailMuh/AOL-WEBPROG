@@ -4,6 +4,9 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\VenueController;
+use App\Http\Controllers\ConcertController;
 
 Route::get('/', [HomeController::class,'index']);
 
@@ -25,6 +28,13 @@ Route::middleware(['auth', 'role:organizer'])->group(function () {
     Route::get('/organizer', function () {
         return view('organizer.dashboard');
     });
+
+    Route::get('/organizer/concert', [ConcertController::class,'index']);
+    Route::get('/organizer/concert/create', [ConcertController::class,'create']);
+    Route::post('/organizer/concert/process', [ConcertController::class,'process']);
+    Route::get('/organizer/concert/edit/{id}', [ConcertController::class,'edit']);
+    Route::put('/organizer/concert/update', [ConcertController::class,'update']);
+    Route::delete('/organizer/concert/delete/{id}', [ConcertController::class,'delete']);
 });
 
 // ADMIN
@@ -39,4 +49,18 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/category/edit/{id}', [CategoryController::class,'edit']);
     Route::put('/admin/category/update', [CategoryController::class,'update']);
     Route::delete('/admin/category/delete/{id}', [CategoryController::class,'delete']);
+
+    Route::get('/admin/venue', [VenueController::class,'index']);
+    Route::get('/admin/venue/create', [VenueController::class,'create']);
+    Route::post('/admin/venue/process', [VenueController::class,'process']);
+    Route::get('/admin/venue/edit/{id}', [VenueController::class,'edit']);
+    Route::put('/admin/venue/update', [VenueController::class,'update']);
+    Route::delete('/admin/venue/delete/{id}', [VenueController::class,'delete']);
+
+    Route::get('/admin/user', [UserController::class,'index']);
+    Route::get('/admin/user/create', [UserController::class,'create']);
+    Route::post('/admin/user/process', [UserController::class,'process']);
+    Route::get('/admin/user/edit/{id}', [UserController::class,'edit']);
+    Route::put('/admin/user/update', [UserController::class,'update']);
+    Route::delete('/admin/user/delete/{id}', [UserController::class,'delete']);
 });

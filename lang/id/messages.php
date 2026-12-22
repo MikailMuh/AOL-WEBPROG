@@ -33,4 +33,8 @@ return [
     'quota_not_enough' => 'Kuota tiket tidak cukup atau konser sudah lewat.',
     'order_created' => 'Pesanan dibuat. Silakan bayar.', 'order_paid' => 'Pembayaran berhasil.',
     'order_cancelled' => 'Pesanan dibatalkan.',
+
+    // add
+    'password_hint' => 'Kosongkan kalau tidak diganti.',
+    'poster_hint' => 'Kosongkan kalau poster tidak diganti.',
 ];
