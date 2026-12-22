@@ -11,6 +11,7 @@
     <div class="container">
         <a class="navbar-brand" href="/">{{ config('app.name') }}</a>
 
+        {{-- tombol menu di layar HP --}}
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -24,6 +25,7 @@
                     @else
                         <a class="nav-link" href="/{{ auth()->user()->role }}">{{ __('messages.dashboard') }}</a>
                     @endif
+                    <a class="nav-link" href="/profile">{{ __('messages.profile') }}</a>
                 @endauth
             </div>
 
@@ -52,6 +54,7 @@
 
     <div class="row">
         @yield('konten')
+        {{-- dipakai view login dan register dari laravel/ui --}}
         @yield('content')
     </div>
 </div>

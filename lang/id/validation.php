@@ -8,6 +8,8 @@ return [
     'exists' => ':attribute tidak ditemukan.',
     'in' => ':attribute tidak valid.',
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => ':attribute salah.',
+    'required_with' => ':attribute wajib diisi kalau :values diisi.',
     'date' => ':attribute harus berupa tanggal.',
     'after' => ':attribute harus di masa depan.',
     'image' => ':attribute harus berupa gambar.',
@@ -32,5 +34,7 @@ return [
         'concert_title' => 'Judul', 'concert_date' => 'Tanggal', 'concert_poster' => 'Poster', 'concert_description' => 'Deskripsi',
         'ticket_name' => 'Nama tiket', 'ticket_price' => 'Harga', 'ticket_quota' => 'Kuota',
         'order_quantity' => 'Jumlah tiket', 'payment_method' => 'Metode pembayaran',
+        'keyword' => 'Kata kunci', 'city' => 'Kota',
+        'profile_name' => 'Nama', 'profile_email' => 'Email', 'profile_password' => 'Kata sandi baru', 'current_password' => 'Kata sandi sekarang',
     ],
 ];

@@ -38,4 +38,9 @@ return [
     'password_hint' => 'Kosongkan kalau tidak diganti.',
     'poster_hint' => 'Kosongkan kalau poster tidak diganti.',
     'tb_back' => 'Kembali',
+
+    'keyword_hint' => 'Cari judul konser', 'all' => 'Semua', 'tb_search' => 'Cari', 'tb_reset' => 'Reset',
+    'no_concert' => 'Konser tidak ditemukan.',
+    'profile' => 'Profil', 'new_password' => 'Kata Sandi Baru', 'current_password' => 'Kata Sandi Sekarang',
+    'current_password_hint' => 'Wajib diisi kalau ganti kata sandi.', 'profile_updated' => 'Profil berhasil diubah.',
 ];

@@ -38,4 +38,9 @@ return [
     'password_hint' => 'Leave blank to keep the current password.',
     'poster_hint' => 'Leave blank to keep the current poster.',
     'tb_back' => 'Back',
+
+    'keyword_hint' => 'Search concert title', 'all' => 'All', 'tb_search' => 'Search', 'tb_reset' => 'Reset',
+    'no_concert' => 'No concerts found.',
+    'profile' => 'Profile', 'new_password' => 'New Password', 'current_password' => 'Current Password',
+    'current_password_hint' => 'Required when changing your password.', 'profile_updated' => 'Profile updated.',
 ];

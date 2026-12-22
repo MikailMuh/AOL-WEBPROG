@@ -195,6 +195,10 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'profile_name' => 'name',
+        'profile_email' => 'email',
+        'profile_password' => 'new password',
+    ],
 
 ];

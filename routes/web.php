@@ -10,6 +10,7 @@ use App\Http\Controllers\ConcertController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 
 
 Route::get('/', [HomeController::class,'index']);
@@ -29,6 +30,11 @@ Route::get('/language/{locale}', function($locale){
 Auth::routes(['reset' => false]);
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class,'edit']);
+    Route::put('/profile/update', [ProfileController::class,'update']);
+});
 
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/order', [OrderController::class,'index']);

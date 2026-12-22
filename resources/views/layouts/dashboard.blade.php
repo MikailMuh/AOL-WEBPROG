@@ -11,6 +11,7 @@
     <div class="container-fluid">
         <a class="navbar-brand" href="/">{{ config('app.name') }}</a>
 
+        {{-- buka tutup sidebar di layar HP --}}
         <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -32,6 +33,8 @@
                     <a href="/organizer" class="list-group-item list-group-item-action">{{ __('messages.dashboard') }}</a>
                     <a href="/organizer/concert" class="list-group-item list-group-item-action">{{ __('messages.concert') }}</a>
                 @endif
+                {{-- profil buat admin dan penyelenggara --}}
+                <a href="/profile" class="list-group-item list-group-item-action">{{ __('messages.profile') }}</a>
             </div>
 
             <div class="d-flex flex-wrap gap-2">
