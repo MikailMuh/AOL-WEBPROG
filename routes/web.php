@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', [HomeController::class,'index']);
 
@@ -31,4 +32,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', function () {
         return view('admin.dashboard');
     });
+
+    Route::get('/admin/category', [CategoryController::class,'index']);
+    Route::get('/admin/category/create', [CategoryController::class,'create']);
+    Route::post('/admin/category/process', [CategoryController::class,'process']);
+    Route::get('/admin/category/edit/{id}', [CategoryController::class,'edit']);
+    Route::put('/admin/category/update', [CategoryController::class,'update']);
+    Route::delete('/admin/category/delete/{id}', [CategoryController::class,'delete']);
 });
