@@ -7,6 +7,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VenueController;
 use App\Http\Controllers\ConcertController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TicketController;
 
 Route::get('/', [HomeController::class,'index']);
 
@@ -25,9 +27,7 @@ Auth::routes(['reset' => false]);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'role:organizer'])->group(function () {
-    Route::get('/organizer', function () {
-        return view('organizer.dashboard');
-    });
+    Route::get('/organizer', [DashboardController::class,'organizer']);
 
     Route::get('/organizer/concert', [ConcertController::class,'index']);
     Route::get('/organizer/concert/create', [ConcertController::class,'create']);
@@ -35,6 +35,13 @@ Route::middleware(['auth', 'role:organizer'])->group(function () {
     Route::get('/organizer/concert/edit/{id}', [ConcertController::class,'edit']);
     Route::put('/organizer/concert/update', [ConcertController::class,'update']);
     Route::delete('/organizer/concert/delete/{id}', [ConcertController::class,'delete']);
+
+    Route::get('/organizer/ticket/{concert_id}', [TicketController::class,'index']);
+    Route::get('/organizer/ticket/create/{concert_id}', [TicketController::class,'create']);
+    Route::post('/organizer/ticket/process', [TicketController::class,'process']);
+    Route::get('/organizer/ticket/edit/{id}', [TicketController::class,'edit']);
+    Route::put('/organizer/ticket/update', [TicketController::class,'update']);
+    Route::delete('/organizer/ticket/delete/{id}', [TicketController::class,'delete']);
 });
 
 // ADMIN

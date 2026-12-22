@@ -37,4 +37,5 @@ return [
     // add
     'password_hint' => 'Leave blank to keep the current password.',
     'poster_hint' => 'Leave blank to keep the current poster.',
+    'tb_back' => 'Back',
 ];

@@ -37,4 +37,5 @@ return [
     // add
     'password_hint' => 'Kosongkan kalau tidak diganti.',
     'poster_hint' => 'Kosongkan kalau poster tidak diganti.',
+    'tb_back' => 'Kembali',
 ];
