@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Concert as ConcertModel;
 use App\Models\Order as OrderModel;
 use App\Models\Ticket as TicketModel;
+use App\Models\User as UserModel;
 
 class DashboardController extends Controller
 {
@@ -18,5 +19,28 @@ class DashboardController extends Controller
         $total_income = $paid->sum('total');
 
         return view('organizer.dashboard', compact('tickets', 'total_sold', 'total_income'));
+    }
+
+    public function admin(){
+        $total_user = UserModel::count();
+        $total_concert = ConcertModel::count();
+        $total_order = OrderModel::count();
+        $total_income = OrderModel::where('status', 'paid')->sum('total');
+
+        $tickets = TicketModel::with('concert', 'paidOrders')->get();
+
+        return view('admin.dashboard', compact('total_user', 'total_concert', 'total_order', 'total_income', 'tickets'));
+    }
+
+    public function concerts(){
+        $concerts = ConcertModel::with('venue', 'category', 'user')->get();
+
+        return view('admin.concerts.index', compact('concerts'));
+    }
+
+    public function orders(){
+        $orders = OrderModel::with('user', 'ticket.concert')->latest()->get();
+
+        return view('admin.orders.index', compact('orders'));
     }
 }

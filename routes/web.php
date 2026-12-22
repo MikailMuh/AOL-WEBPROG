@@ -60,9 +60,9 @@ Route::middleware(['auth', 'role:organizer'])->group(function () {
 
 // ADMIN
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin', function () {
-        return view('admin.dashboard');
-    });
+    Route::get('/admin', [DashboardController::class,'admin']);
+    Route::get('/admin/concert', [DashboardController::class,'concerts']);
+    Route::get('/admin/order', [DashboardController::class,'orders']);
 
     Route::get('/admin/category', [CategoryController::class,'index']);
     Route::get('/admin/category/create', [CategoryController::class,'create']);
